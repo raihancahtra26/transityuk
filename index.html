@@ -1,1 +1,1516 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transityuk - When In Doubt, Transit Aja Yuk!</title>
 
+  <!-- Google Fonts: Unbounded (Display & Logo), Plus Jakarta Sans (Body & Pricing), Material Symbols Rounded (M3 Icons) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Unbounded', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              cyan: '#00B4D8',
+              cyanDark: '#008FA8',
+              yellow: '#FFD43B',
+              coral: '#FF5A5F',
+              blue: '#2979FF',
+              mint: '#1BD898',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       MATERIAL DESIGN 3 (M3) TOKENS & LIGHT/DARK MODE VARIABLES
+       ========================================================================== */
+    :root {
+      --m3-bg: #FFFFFF;
+      --m3-surface: #FFFFFF;
+      --m3-surface-variant: #F3F6FA;
+      --m3-tonal-cyan: #F0F9FF;
+      --m3-tonal-yellow: #FFF9DB;
+      --m3-tonal-coral: #FFF0F1;
+      --m3-tonal-blue: #EFF4FF;
+      --m3-tonal-mint: #E9FBF4;
+      --m3-text-primary: #111827;
+      --m3-text-secondary: #4B5563;
+      --m3-outline: #E2E8F0;
+      --m3-nav-bg: rgba(255, 255, 255, 0.9);
+      --m3-shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --m3-shadow-md: 0 12px 32px rgba(15, 23, 42, 0.09);
+    }
+
+    [data-theme="dark"] {
+      --m3-bg: #0F172A;
+      --m3-surface: #1E293B;
+      --m3-surface-variant: #111827;
+      --m3-tonal-cyan: rgba(0, 180, 216, 0.14);
+      --m3-tonal-yellow: rgba(255, 212, 59, 0.13);
+      --m3-tonal-coral: rgba(255, 90, 95, 0.14);
+      --m3-tonal-blue: rgba(41, 121, 255, 0.15);
+      --m3-tonal-mint: rgba(27, 216, 152, 0.14);
+      --m3-text-primary: #F8FAFC;
+      --m3-text-secondary: #94A3B8;
+      --m3-outline: #334155;
+      --m3-nav-bg: rgba(15, 23, 42, 0.9);
+      --m3-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --m3-shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    body {
+      background-color: var(--m3-bg);
+      color: var(--m3-text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* M3 Surfaces & Elevation */
+    .m3-surface {
+      background-color: var(--m3-surface);
+      border: 1px solid var(--m3-outline);
+      box-shadow: var(--m3-shadow-sm);
+      transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .m3-card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--m3-shadow-md);
+    }
+    .m3-tonal-cyan { background-color: var(--m3-tonal-cyan); }
+    .m3-tonal-yellow { background-color: var(--m3-tonal-yellow); }
+    .m3-tonal-coral { background-color: var(--m3-tonal-coral); }
+    .m3-tonal-blue { background-color: var(--m3-tonal-blue); }
+    .m3-tonal-mint { background-color: var(--m3-tonal-mint); }
+    .m3-surface-var { background-color: var(--m3-surface-variant); }
+    .m3-text-muted { color: var(--m3-text-secondary); }
+    .m3-nav {
+      background-color: var(--m3-nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--m3-outline);
+    }
+
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+      user-select: none;
+    }
+
+    /* Polaroid Tape Accent (SANS Vibe) */
+    .polaroid-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 118px;
+      height: 26px;
+      background: rgba(255, 212, 59, 0.95);
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      z-index: 10;
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(4deg); }
+    }
+    .animate-float { animation: floatSlow 5s ease-in-out infinite; }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(0, 180, 216, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(0, 180, 216, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 180, 216, 0); }
+    }
+    .form-highlight-pulse {
+      animation: pulseRing 1.2s ease-out 2;
+      border-color: #00B4D8 !important;
+    }
+
+    /* M3 Accordion */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .faq-item[data-open="true"] .faq-content { grid-template-rows: 1fr; }
+    .faq-item[data-open="true"] .faq-chevron { transform: rotate(180deg); }
+
+    /* M3 Inputs */
+    .m3-input {
+      background-color: var(--m3-surface-variant);
+      border: 1.5px solid var(--m3-outline);
+      color: var(--m3-text-primary);
+      border-radius: 16px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .m3-input:focus {
+      outline: none;
+      border-color: #00B4D8;
+      box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.18);
+    }
+  </style>
+
+  <!-- Apply Saved Theme Immediately to Prevent Flash -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('transityuk_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="antialiased selection:bg-brand-cyan selection:text-white">
+
+  <!-- ========================================================================
+       1. STICKY M3 ROUNDED PILL NAVBAR
+       ======================================================================== -->
+  <header class="fixed top-3 left-0 right-0 z-50 px-3 sm:px-6">
+    <nav class="m3-nav max-w-7xl mx-auto rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-sm">
+      <!-- Brand Logo -->
+      <a href="#beranda" class="flex items-center gap-2.5 group" aria-label="Transityuk Beranda">
+        <div class="w-10 h-10 rounded-2xl bg-brand-cyan flex items-center justify-center relative overflow-hidden shadow-sm group-hover:scale-105 transition-transform">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="8" r="4" fill="#FFD43B"/>
+            <path d="M7 11H21M14 11V24" stroke="white" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="23" cy="22" r="3" fill="#FF5A5F"/>
+          </svg>
+        </div>
+        <div class="leading-none">
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-tight block">
+            TRANSIT<span class="text-brand-cyan">YUK</span>
+          </span>
+          <span class="text-[10px] font-bold uppercase tracking-widest m3-text-muted">Semarang Stay</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden lg:flex items-center gap-1">
+        <a href="#beranda" class="px-4 py-2 rounded-full text-sm font-semibold hover:bg-brand-cyan/10 hover:text-brand-cyan transition-colors">Beranda</a>
+        <a href="#lokasi" class="px-4 py-2 rounded-full text-sm font-semibold hover:bg-brand-cyan/10 hover:text-brand-cyan transition-colors">Lokasi</a>
+        <a href="#katalog" class="px-4 py-2 rounded-full text-sm font-semibold hover:bg-brand-cyan/10 hover:text-brand-cyan transition-colors">Katalog Unit</a>
+        <a href="#reservasi" class="px-4 py-2 rounded-full text-sm font-semibold hover:bg-brand-cyan/10 hover:text-brand-cyan transition-colors">Reservasi</a>
+        <a href="#faq" class="px-4 py-2 rounded-full text-sm font-semibold hover:bg-brand-cyan/10 hover:text-brand-cyan transition-colors">FAQ</a>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" aria-label="Ganti Tema Terang/Gelap"
+          class="w-10 h-10 rounded-full flex items-center justify-center m3-surface hover:border-brand-cyan transition-colors">
+          <span id="themeIcon" class="material-symbols-rounded text-xl text-brand-cyan">dark_mode</span>
+        </button>
+
+        <button type="button" onclick="scrollToReservationWithToast()"
+          class="hidden sm:inline-flex items-center gap-1.5 bg-brand-cyan hover:bg-brand-cyanDark text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all active:scale-95">
+          <span>Cek Ketersediaan</span>
+          <span class="material-symbols-rounded text-lg">arrow_forward</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Buka Menu"
+          class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center m3-surface">
+          <span class="material-symbols-rounded text-2xl">menu</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden mt-2 max-w-7xl mx-auto m3-nav rounded-[24px] p-4 shadow-xl">
+      <div class="flex flex-col gap-1">
+        <a href="#beranda" class="mobile-link px-4 py-3 rounded-2xl font-semibold hover:bg-brand-cyan/10">Beranda</a>
+        <a href="#lokasi" class="mobile-link px-4 py-3 rounded-2xl font-semibold hover:bg-brand-cyan/10">Lokasi</a>
+        <a href="#katalog" class="mobile-link px-4 py-3 rounded-2xl font-semibold hover:bg-brand-cyan/10">Katalog Unit</a>
+        <a href="#reservasi" class="mobile-link px-4 py-3 rounded-2xl font-semibold hover:bg-brand-cyan/10">Reservasi</a>
+        <a href="#faq" class="mobile-link px-4 py-3 rounded-2xl font-semibold hover:bg-brand-cyan/10">FAQ</a>
+        <button type="button" onclick="document.getElementById('mobileMenu').classList.add('hidden'); scrollToReservationWithToast();"
+          class="mt-2 bg-brand-cyan text-white text-center font-bold py-3 rounded-full">
+          Cek Ketersediaan
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="beranda" class="pt-24 sm:pt-28">
+    <!-- ========================================================================
+         2. VIBRANT SANS-STYLE HERO + QUICK-BOOKING M3 SEARCH BAR
+         ======================================================================== -->
+    <section class="px-4 sm:px-6 max-w-7xl mx-auto relative">
+      <div class="relative rounded-[28px] overflow-hidden min-h-[500px] sm:min-h-[540px] flex items-center shadow-xl">
+        <img
+          src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1600&q=80"
+          onerror="this.style.display='none'"
+          alt="Apartemen Transit & Staycation Transityuk Semarang"
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-br from-[#008FA8]/92 via-[#00B4D8]/82 to-[#2979FF]/88"></div>
+
+        <!-- Playful SVG Doodles -->
+        <svg class="hidden md:block absolute top-8 right-10 w-24 h-24 animate-float opacity-90" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="24" stroke="#FFD43B" stroke-width="8" stroke-dasharray="14 10"/>
+          <circle cx="80" cy="22" r="8" fill="#FF5A5F"/>
+        </svg>
+        <svg class="hidden md:block absolute bottom-20 right-16 w-28 h-12 opacity-90" viewBox="0 0 120 40" fill="none">
+          <path d="M5 20C18 4 32 36 45 20C58 4 72 36 85 20C98 4 112 36 115 20" stroke="#1BD898" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+
+        <div class="relative z-10 px-6 sm:px-12 py-14 sm:py-20 max-w-3xl text-white">
+          <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md border border-white/30 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-6">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-yellow animate-pulse"></span>
+            <span>Candiland &amp; Sentraland Apartment Semarang</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] leading-[1.12] tracking-tight mb-5">
+            When In Doubt, <span class="text-brand-yellow">Transit Aja Yuk!</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-white/95 font-medium leading-relaxed mb-8 max-w-2xl">
+            Transit &amp; staycation fleksibel di Candiland &amp; Sentraland Semarang mulai <strong class="text-brand-yellow">Rp79.000</strong>! Tersedia paket 3 Jam, 6 Jam, 12 Jam, 1 Hari, 5 Hari 4 Malam, hingga Mingguan.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#katalog"
+              class="inline-flex items-center gap-2 bg-brand-yellow hover:bg-yellow-300 text-slate-900 font-extrabold px-7 py-3.5 rounded-full shadow-lg transition-transform active:scale-95">
+              <span class="material-symbols-rounded text-xl">bed</span>
+              <span>Lihat 4 Unit Pilihan</span>
+            </a>
+            <button type="button" onclick="scrollToReservationWithToast()"
+              class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/40 text-white font-bold px-6 py-3.5 rounded-full transition-all active:scale-95">
+              <span class="material-symbols-rounded text-xl">event_available</span>
+              <span>Cek Ketersediaan</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overlapping Quick-Booking M3 Search Bar -->
+      <div class="relative z-20 -mt-10 sm:-mt-12 mx-2 sm:mx-8">
+        <form id="quickSearchForm" class="m3-surface rounded-[28px] p-4 sm:p-5 shadow-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+          <div>
+            <label for="qsApartemen" class="block text-xs font-bold uppercase tracking-wider m3-text-muted mb-1.5 ml-1">Apartemen</label>
+            <div class="relative">
+              <span class="material-symbols-rounded absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-cyan text-xl">apartment</span>
+              <select id="qsApartemen" class="m3-input w-full pl-11 pr-4 py-3 text-sm font-semibold appearance-none cursor-pointer">
+                <option value="Candiland Apartment">Candiland Apartment</option>
+                <option value="Sentraland Apartment">Sentraland Apartment</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="qsUnit" class="block text-xs font-bold uppercase tracking-wider m3-text-muted mb-1.5 ml-1">Pilih Unit</label>
+            <div class="relative">
+              <span class="material-symbols-rounded absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-coral text-xl">meeting_room</span>
+              <select id="qsUnit" class="m3-input w-full pl-11 pr-4 py-3 text-sm font-semibold appearance-none cursor-pointer"></select>
+            </div>
+          </div>
+
+          <div>
+            <label for="qsDurasi" class="block text-xs font-bold uppercase tracking-wider m3-text-muted mb-1.5 ml-1">Durasi Sewa</label>
+            <div class="relative">
+              <span class="material-symbols-rounded absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-blue text-xl">schedule</span>
+              <select id="qsDurasi" class="m3-input w-full pl-11 pr-4 py-3 text-sm font-semibold appearance-none cursor-pointer">
+                <option value="3 Jam">3 Jam</option>
+                <option value="6 Jam">6 Jam</option>
+                <option value="12 Jam">12 Jam</option>
+                <option value="1 Hari">1 Hari</option>
+                <option value="5 Hari 4 Malam">5 Hari 4 Malam</option>
+                <option value="Mingguan">Mingguan</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit"
+            class="w-full bg-brand-cyan hover:bg-brand-cyanDark text-white font-extrabold py-3.5 px-6 rounded-full shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95">
+            <span class="material-symbols-rounded text-xl">search</span>
+            <span>Cek Ketersediaan</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         3. LOKASI STRATEGIS (POLAROID-TAPE M3 CARDS)
+         ======================================================================== -->
+    <section id="lokasi" class="max-w-7xl mx-auto px-4 sm:px-6 pt-20 pb-12">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block m3-tonal-coral text-brand-coral font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
+          2 Lokasi Strategis Semarang
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight">
+          Pilih <span class="text-brand-cyan">Apartemen</span> Favoritmu
+        </h2>
+        <p class="m3-text-muted mt-2 text-sm sm:text-base">
+          Klik lokasi di bawah untuk langsung melihat unit yang tersedia di apartemen pilihanmu.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Candiland Apartment -->
+        <div class="relative m3-surface rounded-[28px] p-5 sm:p-6 m3-card-hover mt-3">
+          <div class="polaroid-tape"></div>
+          <div class="relative rounded-[22px] overflow-hidden h-56 sm:h-64 mb-5 bg-slate-200">
+            <img
+              src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=80"
+              onerror="this.src='https://placehold.co/800x500/00B4D8/FFFFFF?text=Candiland+Apartment'"
+              alt="Candiland Apartment Semarang"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 bg-brand-yellow text-slate-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow">
+              3 Unit: Ayana, Bhana, Shana
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl sm:text-2xl mb-1">Candiland Apartment</h3>
+          <p class="text-sm m3-text-muted mb-4 flex items-center gap-1.5">
+            <span class="material-symbols-rounded text-brand-coral text-lg">location_on</span>
+            Jl. Diponegoro, Semarang Selatan
+          </p>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="m3-tonal-cyan text-brand-cyanDark dark:text-brand-cyan text-xs font-bold px-3 py-1.5 rounded-full">Mulai Rp79.000</span>
+            <span class="m3-tonal-yellow text-amber-800 dark:text-brand-yellow text-xs font-bold px-3 py-1.5 rounded-full">Dekat Undip &amp; Akpol</span>
+            <span class="m3-tonal-mint text-emerald-700 dark:text-brand-mint text-xs font-bold px-3 py-1.5 rounded-full">Akses Bebas 24 Jam</span>
+          </div>
+          <button type="button" onclick="filterAndScrollToCatalog('Candiland Apartment')"
+            class="w-full bg-brand-cyan hover:bg-brand-cyanDark text-white font-bold py-3 px-6 rounded-full transition-all flex items-center justify-center gap-2 active:scale-95">
+            <span>Lihat 3 Unit Candiland</span>
+            <span class="material-symbols-rounded text-lg">arrow_downward</span>
+          </button>
+        </div>
+
+        <!-- Sentraland Apartment -->
+        <div class="relative m3-surface rounded-[28px] p-5 sm:p-6 m3-card-hover mt-3">
+          <div class="polaroid-tape" style="transform: translateX(-50%) rotate(2deg); background: rgba(0, 180, 216, 0.88);"></div>
+          <div class="relative rounded-[22px] overflow-hidden h-56 sm:h-64 mb-5 bg-slate-200">
+            <img
+              src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1000&q=80"
+              onerror="this.src='https://placehold.co/800x500/2979FF/FFFFFF?text=Sentraland+Apartment'"
+              alt="Sentraland Apartment Semarang"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 bg-brand-coral text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow">
+              1 Unit Premium: Rhana
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl sm:text-2xl mb-1">Sentraland Apartment</h3>
+          <p class="text-sm m3-text-muted mb-4 flex items-center gap-1.5">
+            <span class="material-symbols-rounded text-brand-coral text-lg">location_on</span>
+            Jl. Ki Mangunsarkoro • 5 Menit dari Simpang Lima
+          </p>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="m3-tonal-coral text-brand-coral text-xs font-bold px-3 py-1.5 rounded-full">Pusat Kota Semarang</span>
+            <span class="m3-tonal-blue text-brand-blue text-xs font-bold px-3 py-1.5 rounded-full">Ruang Luas &amp; Premium</span>
+            <span class="m3-tonal-mint text-emerald-700 dark:text-brand-mint text-xs font-bold px-3 py-1.5 rounded-full">Mulai Rp119.000</span>
+          </div>
+          <button type="button" onclick="filterAndScrollToCatalog('Sentraland Apartment')"
+            class="w-full bg-brand-cyan hover:bg-brand-cyanDark text-white font-bold py-3 px-6 rounded-full transition-all flex items-center justify-center gap-2 active:scale-95">
+            <span>Lihat Unit Premium Rhana</span>
+            <span class="material-symbols-rounded text-lg">arrow_downward</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         4. KATALOG UNIT & DAFTAR HARGA PROMO (M3 FILTER CHIPS + SHOWCASE CARDS)
+         ======================================================================== -->
+    <section id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block m3-tonal-cyan text-brand-cyanDark dark:text-brand-cyan font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
+            Katalog Unit Transityuk
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight">
+            Pilih Unit &amp; <span class="text-brand-cyan">Harga Promo</span>
+          </h2>
+        </div>
+        <p class="text-sm m3-text-muted max-w-md">
+          Semua unit dilengkapi foto asli di Google Drive dan tarif transparan dari 3 Jam hingga Mingguan.
+        </p>
+      </div>
+
+      <!-- M3 Filter Chips -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-8" role="group" aria-label="Filter Lokasi Unit">
+        <button type="button" data-filter="all" onclick="setLocationFilter('all')"
+          class="filter-chip inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-bold border transition-all bg-brand-cyan text-white border-brand-cyan shadow-sm">
+          <span class="chip-check material-symbols-rounded text-lg">check</span>
+          <span>Semua Unit (4)</span>
+        </button>
+        <button type="button" data-filter="Candiland Apartment" onclick="setLocationFilter('Candiland Apartment')"
+          class="filter-chip inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-bold border transition-all m3-surface">
+          <span class="chip-check material-symbols-rounded text-lg hidden">check</span>
+          <span>Candiland Apartment (3)</span>
+        </button>
+        <button type="button" data-filter="Sentraland Apartment" onclick="setLocationFilter('Sentraland Apartment')"
+          class="filter-chip inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-bold border transition-all m3-surface">
+          <span class="chip-check material-symbols-rounded text-lg hidden">check</span>
+          <span>Sentraland Apartment (1)</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Unit Showcase Cards -->
+      <div id="unitCatalogContainer" class="space-y-8"></div>
+    </section>
+
+    <!-- ========================================================================
+         5. 05 / RESERVASI — FORMULIR RESERVASI & CEK KETERSEDIAAN
+         ======================================================================== -->
+    <section id="reservasi" class="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Column: Header, Disclaimer & Live Price Estimator -->
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <span class="inline-block m3-tonal-yellow text-amber-800 dark:text-brand-yellow font-extrabold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
+              05 / RESERVASI
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl leading-tight">
+              Mulai Rencanakan Stay-mu Bersama <span class="text-brand-cyan">Transityuk!</span>
+            </h2>
+            <p class="m3-text-muted mt-3 text-sm sm:text-base leading-relaxed">
+              Pilih unit, tentukan durasi menginap, lalu hubungi admin untuk mengecek ketersediaan dan melanjutkan pemesanan.
+            </p>
+          </div>
+
+          <!-- Mandatory Disclaimer Box -->
+          <div class="m3-tonal-yellow rounded-[20px] p-4 border border-brand-yellow/50 flex items-start gap-3">
+            <span class="material-symbols-rounded text-amber-600 dark:text-brand-yellow text-2xl shrink-0">info</span>
+            <p class="text-xs sm:text-sm font-bold leading-relaxed text-amber-950 dark:text-amber-200">
+              (Reservasi berlaku setelah dikonfirmasi oleh admin. Formulir ini tidak memproses pembayaran)
+            </p>
+          </div>
+
+          <!-- Live Price Estimator Card -->
+          <div class="m3-surface rounded-[28px] p-6 relative overflow-hidden">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand-cyan">Estimasi Harga Pilihanmu</span>
+              <span id="estSavingsBadge" class="bg-brand-mint/20 text-emerald-700 dark:text-brand-mint text-xs font-extrabold px-3 py-1 rounded-full">
+                Hemat Rp9.000
+              </span>
+            </div>
+
+            <div class="mb-4">
+              <h3 id="estUnitTitle" class="font-display font-bold text-xl">Ayana</h3>
+              <p id="estUnitMeta" class="text-xs font-semibold m3-text-muted">Candiland Apartment • Durasi 3 Jam</p>
+            </div>
+
+            <div class="m3-tonal-cyan rounded-[20px] p-4 border border-brand-cyan/25 flex items-end justify-between gap-3">
+              <div>
+                <span class="block text-[11px] font-bold m3-text-muted">Harga Normal</span>
+                <span id="estNormalPrice" class="text-sm font-bold line-through m3-text-muted">Rp98.000</span>
+              </div>
+              <div class="text-right">
+                <span class="block text-[11px] font-extrabold uppercase tracking-wider text-brand-coral">Harga Promo</span>
+                <span id="estPromoPrice" class="font-display font-extrabold text-2xl sm:text-3xl text-brand-cyan">Rp89.000</span>
+              </div>
+            </div>
+
+            <!-- Conditional 5 Hari 4 Malam Note -->
+            <div id="estWeekdayNote" class="hidden mt-3 text-xs font-bold text-amber-700 dark:text-brand-yellow flex items-center gap-1.5">
+              <span class="material-symbols-rounded text-base">calendar_today</span>
+              <span>Paket 5 Hari 4 Malam berlaku untuk Senin–Jumat.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Exact Reservation Form -->
+        <div id="reservationFormCard" class="lg:col-span-7 m3-surface rounded-[28px] p-6 sm:p-8 shadow-lg">
+          <form id="reservationForm" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="resNama" class="block text-xs font-bold uppercase tracking-wider m3-text-muted mb-1.5 ml-1">Nama lengkap *</label>
+                <input id="resNama" type="text" required placeholder="Masukkan nama lengkapmu" class="m3-input w-full px-4 py-3 text-sm font-medium" />
+              </div>
+
+              <div>
+                <label for="resApartemen" class="block text-xs font-bold uppercase tracking-wider m3-text-muted mb-1.5 ml-1">Apartemen *</label>
+                <select id="resApartemen" class="m3-input w-full px-4 py-3 text-sm font-semibold cursor-pointer">
+                  <option value="Candiland Apartment">Candiland Apartment</option>
+                  <option value="Sentraland Apartment">Sentraland Apartment</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="resUnit" class="block text-xs font-bold uppercase tracking-wider m3-text-muted mb-1.5 ml-1">Unit *</label>
+                <select id="resUnit" class="m3-input w-full px-4 py-3 text-sm font-semibold cursor-pointer"></select>
+              </div>
+
+              <div>
+                <label for="resTanggal" class="block text-xs font-bold uppercase tracking-wider m3-text-muted mb-1.5 ml-1">Tanggal check-in *</label>
+                <input id="resTanggal" type="date" required class="m3-input w-full px-4 py-3 text-sm font-semibold" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="resJam" class="block text-xs font-bold uppercase tracking-wider m3-text-muted mb-1.5 ml-1">Jam check-in (WIB) *</label>
+                <input id="resJam" type="time" required value="14:00" class="m3-input w-full px-4 py-3 text-sm font-semibold" />
+              </div>
+
+              <div>
+                <label for="resDurasi" class="block text-xs font-bold uppercase tracking-wider m3-text-muted mb-1.5 ml-1">Durasi sewa *</label>
+                <select id="resDurasi" required class="m3-input w-full px-4 py-3 text-sm font-semibold cursor-pointer">
+                  <option value="3 Jam">3 Jam</option>
+                  <option value="6 Jam">6 Jam</option>
+                  <option value="12 Jam">12 Jam</option>
+                  <option value="1 Hari">1 Hari</option>
+                  <option value="5 Hari 4 Malam">5 Hari 4 Malam</option>
+                  <option value="Mingguan">Mingguan</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="resTamu" class="block text-xs font-bold uppercase tracking-wider m3-text-muted mb-1.5 ml-1">Jumlah tamu *</label>
+                <input id="resTamu" type="number" min="1" max="6" value="2" required placeholder="2" class="m3-input w-full px-4 py-3 text-sm font-semibold" />
+              </div>
+            </div>
+
+            <div>
+              <label for="resCatatan" class="block text-xs font-bold uppercase tracking-wider m3-text-muted mb-1.5 ml-1">Catatan tambahan (opsional)</label>
+              <textarea id="resCatatan" rows="3" placeholder="Misal: Request handuk ekstra atau perkiraan jam datang..." class="m3-input w-full px-4 py-3 text-sm font-medium"></textarea>
+            </div>
+
+            <!-- Inline Validation Error -->
+            <div id="resError" class="hidden m3-tonal-coral text-brand-coral text-xs font-bold px-4 py-3 rounded-2xl">
+              Mohon lengkapi Nama lengkap, Tanggal check-in, Jam check-in (WIB), Durasi sewa, dan Jumlah tamu terlebih dahulu ya!
+            </div>
+
+            <button type="submit"
+              class="w-full bg-brand-cyan hover:bg-brand-cyanDark text-white font-extrabold py-4 px-6 rounded-full shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2.5 active:scale-[0.99]">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42ZM12.07 21.8h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.91 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+              </svg>
+              <span>Kirim Reservasi melalui WhatsApp</span>
+            </button>
+
+            <!-- Confirmation Preview Banner (Fallback if popup blocked + Copy Text) -->
+            <div id="waConfirmBanner" class="hidden m3-tonal-mint rounded-[20px] p-4 border border-brand-mint/40 space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2 text-emerald-700 dark:text-brand-mint font-bold text-sm">
+                  <span class="material-symbols-rounded text-xl">check_circle</span>
+                  <span>Pesan WhatsApp siap dikirim ke Admin (0857 2963 7865)!</span>
+                </div>
+              </div>
+              <pre id="waPreviewText" class="text-xs whitespace-pre-wrap font-sans m3-surface rounded-2xl p-3 m3-text-muted"></pre>
+              <div class="flex flex-wrap gap-2">
+                <a id="waDirectBtn" href="#" target="_blank" rel="noopener"
+                  class="inline-flex items-center gap-1.5 bg-brand-cyan hover:bg-brand-cyanDark text-white text-xs font-extrabold px-4 py-2.5 rounded-full transition-colors">
+                  <span class="material-symbols-rounded text-base">open_in_new</span>
+                  <span>Buka WhatsApp Sekarang</span>
+                </a>
+                <button type="button" id="copyWaTextBtn"
+                  class="inline-flex items-center gap-1.5 m3-surface hover:border-brand-cyan text-xs font-bold px-4 py-2.5 rounded-full transition-colors">
+                  <span class="material-symbols-rounded text-base">content_copy</span>
+                  <span>Salin Teks Reservasi</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         6. KEUNGGULAN TRANSITYUK (M3 BENTO CARDS)
+         ======================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block m3-tonal-blue text-brand-blue font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
+          Kenapa Transityuk?
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight">
+          Stay Nyaman, <span class="text-brand-cyan">Anti Ribet</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+        <div class="md:col-span-2 m3-tonal-cyan rounded-[28px] p-6 border border-brand-cyan/20 m3-card-hover">
+          <div class="w-12 h-12 rounded-2xl bg-brand-cyan text-white flex items-center justify-center mb-4">
+            <span class="material-symbols-rounded text-2xl">pin_drop</span>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-1.5">Lokasi Super Strategis</h3>
+          <p class="text-sm m3-text-muted">Candiland &amp; Sentraland berada di titik strategis Semarang, dekat Simpang Lima, kampus, mall, dan kuliner.</p>
+        </div>
+
+        <div class="md:col-span-2 m3-tonal-yellow rounded-[28px] p-6 border border-brand-yellow/40 m3-card-hover">
+          <div class="w-12 h-12 rounded-2xl bg-brand-yellow text-slate-900 flex items-center justify-center mb-4">
+            <span class="material-symbols-rounded text-2xl">payments</span>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-1.5">Durasi &amp; Harga Fleksibel</h3>
+          <p class="text-sm m3-text-muted">Bisa pilih 3 Jam, 6 Jam, 12 Jam, 1 Hari, 5 Hari 4 Malam, hingga Mingguan dengan harga promo hemat.</p>
+        </div>
+
+        <div class="md:col-span-2 m3-tonal-coral rounded-[28px] p-6 border border-brand-coral/25 m3-card-hover">
+          <div class="w-12 h-12 rounded-2xl bg-brand-coral text-white flex items-center justify-center mb-4">
+            <span class="material-symbols-rounded text-2xl">cleaning_services</span>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-1.5">Homey, Bersih &amp; Lengkap</h3>
+          <p class="text-sm m3-text-muted">Kamar selalu dibersihkan sebelum check-in, lengkap dengan AC, dapur &amp; alat makan, kulkas, serta akses gym.</p>
+        </div>
+
+        <div class="md:col-span-3 m3-tonal-blue rounded-[28px] p-6 border border-brand-blue/25 m3-card-hover">
+          <div class="w-12 h-12 rounded-2xl bg-brand-blue text-white flex items-center justify-center mb-4">
+            <span class="material-symbols-rounded text-2xl">schedule</span>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-1.5">Akses Bebas 24 Jam</h3>
+          <p class="text-sm m3-text-muted">Bebas keluar masuk kapan saja dengan sistem akses apartemen yang aman dan privasi terjaga.</p>
+        </div>
+
+        <div class="md:col-span-3 m3-tonal-mint rounded-[28px] p-6 border border-brand-mint/30 m3-card-hover">
+          <div class="w-12 h-12 rounded-2xl bg-brand-mint text-slate-900 flex items-center justify-center mb-4">
+            <span class="material-symbols-rounded text-2xl">support_agent</span>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-1.5">Konfirmasi Cepat via WhatsApp</h3>
+          <p class="text-sm m3-text-muted">Cek ketersediaan dan reservasi langsung terhubung ke Admin Transityuk (0857 2963 7865) tanpa ribet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         7. TESTIMONI TAMU
+         ======================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block m3-tonal-yellow text-amber-800 dark:text-brand-yellow font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
+          Kata Tamu Kami
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight">
+          Mereka yang Udah <span class="text-brand-cyan">Chill Bareng</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="m3-surface rounded-[28px] p-6 m3-card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-brand-yellow mb-3">
+              <span class="material-symbols-rounded text-lg">star</span><span class="material-symbols-rounded text-lg">star</span><span class="material-symbols-rounded text-lg">star</span><span class="material-symbols-rounded text-lg">star</span><span class="material-symbols-rounded text-lg">star</span>
+            </div>
+            <p class="text-sm leading-relaxed mb-5">
+              "Unit Ayana di Candiland beneran homey dan lega! Ada microwave dan dapur lengkap, pas banget buat istirahat 6 jam sebelum lanjut kerja di Semarang."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-200 dark:border-slate-700">
+            <div class="w-10 h-10 rounded-full bg-brand-cyan text-white font-display font-bold text-sm flex items-center justify-center">DA</div>
+            <div>
+              <h4 class="font-bold text-sm">Dinda Ayu</h4>
+              <span class="text-xs m3-text-muted">Unit Ayana • Candiland</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="m3-surface rounded-[28px] p-6 m3-card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-brand-yellow mb-3">
+              <span class="material-symbols-rounded text-lg">star</span><span class="material-symbols-rounded text-lg">star</span><span class="material-symbols-rounded text-lg">star</span><span class="material-symbols-rounded text-lg">star</span><span class="material-symbols-rounded text-lg">star</span>
+            </div>
+            <p class="text-sm leading-relaxed mb-5">
+              "Unit Bhana harganya paling ekonomis tapi kamarnya tetap bersih, wangi, dan nyaman. Admin WA juga super responsif pas cek ketersediaan."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-200 dark:border-slate-700">
+            <div class="w-10 h-10 rounded-full bg-brand-coral text-white font-display font-bold text-sm flex items-center justify-center">RP</div>
+            <div>
+              <h4 class="font-bold text-sm">Reza Pratama</h4>
+              <span class="text-xs m3-text-muted">Unit Bhana • Candiland</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="m3-surface rounded-[28px] p-6 m3-card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-brand-yellow mb-3">
+              <span class="material-symbols-rounded text-lg">star</span><span class="material-symbols-rounded text-lg">star</span><span class="material-symbols-rounded text-lg">star</span><span class="material-symbols-rounded text-lg">star</span><span class="material-symbols-rounded text-lg">star</span>
+            </div>
+            <p class="text-sm leading-relaxed mb-5">
+              "Unit Rhana di Sentraland juara sih! Ruangannya luas banget, cuma 5 menit dari Simpang Lima. Cocok buat staycation seharian atau mingguan."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-200 dark:border-slate-700">
+            <div class="w-10 h-10 rounded-full bg-brand-blue text-white font-display font-bold text-sm flex items-center justify-center">NF</div>
+            <div>
+              <h4 class="font-bold text-sm">Nadia Farah</h4>
+              <span class="text-xs m3-text-muted">Unit Rhana • Sentraland</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         8. FAQ ACCORDION (M3)
+         ======================================================================== -->
+    <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+      <div class="text-center mb-10">
+        <span class="inline-block m3-tonal-cyan text-brand-cyanDark dark:text-brand-cyan font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
+          Punya Pertanyaan?
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight">
+          Frequently Asked <span class="text-brand-cyan">Questions</span>
+        </h2>
+      </div>
+
+      <div class="space-y-3">
+        <div class="faq-item m3-surface rounded-[20px] overflow-hidden" data-open="true">
+          <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base">
+            <span>Bagaimana cara cek ketersediaan dan reservasi unit?</span>
+            <span class="faq-chevron material-symbols-rounded text-brand-cyan transition-transform duration-300">expand_more</span>
+          </button>
+          <div class="faq-content">
+            <div class="overflow-hidden">
+              <p class="px-6 pb-5 text-sm m3-text-muted leading-relaxed">
+                Silakan isi formulir pada bagian <strong>05 / RESERVASI</strong> lalu klik "Kirim Reservasi melalui WhatsApp". Pesananmu akan langsung terkirim ke Admin Transityuk (0857 2963 7865) untuk konfirmasi ketersediaan slot.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item m3-surface rounded-[20px] overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base">
+            <span>Apakah paket 5 Hari 4 Malam berlaku setiap hari?</span>
+            <span class="faq-chevron material-symbols-rounded text-brand-cyan transition-transform duration-300">expand_more</span>
+          </button>
+          <div class="faq-content">
+            <div class="overflow-hidden">
+              <p class="px-6 pb-5 text-sm m3-text-muted leading-relaxed">
+                Paket <strong>5 Hari 4 Malam</strong> berlaku khusus untuk hari <strong>Senin–Jumat</strong>. Jika ingin menginap penuh selama 7 hari termasuk akhir pekan, kamu bisa memilih paket <strong>Mingguan</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item m3-surface rounded-[20px] overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base">
+            <span>Di mana saya bisa melihat foto-foto asli kamar?</span>
+            <span class="faq-chevron material-symbols-rounded text-brand-cyan transition-transform duration-300">expand_more</span>
+          </button>
+          <div class="faq-content">
+            <div class="overflow-hidden">
+              <p class="px-6 pb-5 text-sm m3-text-muted leading-relaxed">
+                Klik tombol <strong>"Lihat Detail Unit"</strong> atau <strong>"Galeri Google Drive"</strong> pada masing-masing kartu unit. Kamu bisa langsung melihat galeri foto asli Google Drive di dalam modal maupun membukanya di tab baru.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item m3-surface rounded-[20px] overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base">
+            <span>Apakah formulir reservasi ini langsung memproses pembayaran?</span>
+            <span class="faq-chevron material-symbols-rounded text-brand-cyan transition-transform duration-300">expand_more</span>
+          </button>
+          <div class="faq-content">
+            <div class="overflow-hidden">
+              <p class="px-6 pb-5 text-sm m3-text-muted leading-relaxed">
+                Tidak. Formulir ini tidak memproses pembayaran. Reservasi baru berlaku setelah ketersediaan unit dikonfirmasi oleh admin Transityuk melalui WhatsApp.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         9. PETA LOKASI (CANDILAND & SENTRALAND SEMARANG)
+         ======================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight">
+          Peta <span class="text-brand-cyan">Lokasi Kami</span>
+        </h2>
+        <p class="m3-text-muted mt-2 text-sm sm:text-base">Temukan rute tercepat menuju apartemen pilihanmu di Semarang.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="m3-surface rounded-[28px] p-5 flex flex-col justify-between">
+          <div>
+            <div class="rounded-[20px] overflow-hidden h-60 bg-slate-200 dark:bg-slate-800 mb-4 border border-slate-200 dark:border-slate-700">
+              <iframe
+                title="Peta Candiland Apartment Semarang"
+                src="https://maps.google.com/maps?q=Candiland%20Apartment%20Semarang&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+            <h3 class="font-display font-bold text-lg">Candiland Apartment</h3>
+            <p class="text-xs sm:text-sm m3-text-muted mt-1 mb-4">Jl. Diponegoro No.24B, Tegalsari, Kec. Candisari, Kota Semarang, Jawa Tengah</p>
+          </div>
+          <a href="https://maps.google.com/?q=Candiland+Apartment+Semarang" target="_blank" rel="noopener"
+            class="inline-flex items-center justify-center gap-2 m3-tonal-cyan hover:bg-brand-cyan text-brand-cyanDark dark:text-brand-cyan hover:text-white font-bold text-sm py-3 px-5 rounded-full transition-colors">
+            <span class="material-symbols-rounded text-lg">map</span>
+            <span>Buka di Google Maps</span>
+          </a>
+        </div>
+
+        <div class="m3-surface rounded-[28px] p-5 flex flex-col justify-between">
+          <div>
+            <div class="rounded-[20px] overflow-hidden h-60 bg-slate-200 dark:bg-slate-800 mb-4 border border-slate-200 dark:border-slate-700">
+              <iframe
+                title="Peta Sentraland Apartment Semarang"
+                src="https://maps.google.com/maps?q=Sentraland%20Semarang&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+            <h3 class="font-display font-bold text-lg">Sentraland Apartment</h3>
+            <p class="text-xs sm:text-sm m3-text-muted mt-1 mb-4">Jl. Ki Mangunsarkoro No.36, Karangkidul, Kec. Semarang Tengah, Kota Semarang</p>
+          </div>
+          <a href="https://maps.google.com/?q=Sentraland+Semarang" target="_blank" rel="noopener"
+            class="inline-flex items-center justify-center gap-2 m3-tonal-cyan hover:bg-brand-cyan text-brand-cyanDark dark:text-brand-cyan hover:text-white font-bold text-sm py-3 px-5 rounded-full transition-colors">
+            <span class="material-symbols-rounded text-lg">map</span>
+            <span>Buka di Google Maps</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       10. PLAYFUL FOOTER (WHATSAPP 0857 2963 7865)
+       ======================================================================== -->
+  <footer class="mt-12 border-t border-slate-200 dark:border-slate-800 m3-tonal-cyan/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-slate-200 dark:border-slate-800">
+        <div class="text-center md:text-left">
+          <div class="inline-flex items-center gap-2.5 mb-2">
+            <div class="w-9 h-9 rounded-xl bg-brand-cyan flex items-center justify-center">
+              <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                <circle cx="24" cy="8" r="4" fill="#FFD43B"/>
+                <path d="M7 11H21M14 11V24" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="23" cy="22" r="3" fill="#FF5A5F"/>
+              </svg>
+            </div>
+            <span class="font-display font-extrabold text-xl tracking-tight">TRANSIT<span class="text-brand-cyan">YUK</span></span>
+          </div>
+          <p class="text-sm m3-text-muted font-medium">When In Doubt, Transit Aja Yuk! — Semarang</p>
+          <p class="text-xs font-bold text-brand-cyan mt-1">WhatsApp Admin: 0857 2963 7865</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-5 text-sm font-semibold m3-text-muted">
+          <a href="#beranda" class="hover:text-brand-cyan transition-colors">Beranda</a>
+          <a href="#lokasi" class="hover:text-brand-cyan transition-colors">Lokasi</a>
+          <a href="#katalog" class="hover:text-brand-cyan transition-colors">Katalog Unit</a>
+          <a href="#reservasi" class="hover:text-brand-cyan transition-colors">Reservasi</a>
+          <a href="#faq" class="hover:text-brand-cyan transition-colors">FAQ</a>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <a href="https://wa.me/6285729637865?text=Halo%20Admin%20Transityuk%2C%20saya%20ingin%20bertanya%20tentang%20unit%20yang%20tersedia." target="_blank" rel="noopener"
+            class="px-5 py-2.5 rounded-full bg-brand-cyan hover:bg-brand-cyanDark text-white text-xs font-extrabold transition-colors shadow-sm">
+            WhatsApp 0857 2963 7865
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs m3-text-muted font-medium">
+        &copy; 2026 Transityuk Semarang. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       FLOATING TOAST NOTIFICATION (M3 SNACKBAR)
+       ======================================================================== -->
+  <div id="toastContainer" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4 w-[92%] max-w-lg">
+    <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl px-5 py-3.5 shadow-2xl flex items-center gap-3">
+      <span class="material-symbols-rounded text-brand-yellow dark:text-brand-cyan text-xl shrink-0">notifications_active</span>
+      <p id="toastMessage" class="text-xs sm:text-sm font-semibold leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING M3 EXTENDED FAB
+       ======================================================================== -->
+  <button type="button" onclick="scrollToReservationWithToast()"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 bg-brand-cyan hover:bg-brand-cyanDark text-white font-extrabold text-sm px-5 py-3.5 rounded-2xl shadow-xl hover:shadow-2xl transition-all active:scale-95">
+    <span class="material-symbols-rounded text-xl">event_available</span>
+    <span class="hidden sm:inline">Cek Ketersediaan</span>
+  </button>
+
+  <!-- ========================================================================
+       M3 MODAL DIALOG: DETAIL UNIT & EMBEDDED GOOGLE DRIVE GALLERY
+       ======================================================================== -->
+  <div id="unitModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/65 backdrop-blur-sm">
+    <div class="m3-surface rounded-[28px] max-w-4xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-8 shadow-2xl relative">
+      <button type="button" onclick="closeUnitModal()" aria-label="Tutup Detail Unit"
+        class="sticky top-0 float-right z-20 w-10 h-10 rounded-full m3-surface flex items-center justify-center hover:bg-brand-coral hover:text-white transition-colors shadow">
+        <span class="material-symbols-rounded">close</span>
+      </button>
+      <div id="unitModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: EXACT UNIT DATA, RENDERING, RESERVATION & WHATSAPP FLOW
+       ======================================================================== -->
+  <script>
+    const ADMIN_WA = '6285729637865';
+
+    // 1. EXACT UNIT DATA (ZERO TYPOS)
+    const UNITS = [
+      {
+        code: 'UNIT 01 / CANDILAND',
+        id: 'Ayana',
+        name: 'Ayana',
+        apartment: 'Candiland Apartment',
+        badge: 'Paling Homey & Lega',
+        badgeClass: 'bg-brand-cyan text-white',
+        description: 'Ayana menghadirkan suasana menginap yang nyaman dengan ruang yang terasa lebih lega. Cocok untuk kamu yang menginginkan tempat beristirahat dengan suasana homey dan fasilitas pendukung untuk kebutuhan sehari-hari.',
+        facilities: [
+          'Balkon', 'Water Heater', 'Wi-Fi', 'Kulkas', 'Microwave',
+          'Dapur & alat makan', 'Smart TV', 'AC', 'Gym', 'Akses bebas 24 jam'
+        ],
+        pricing: [
+          { duration: '3 Jam', normal: 98000, promo: 89000 },
+          { duration: '6 Jam', normal: 132000, promo: 129000 },
+          { duration: '12 Jam', normal: 198000, promo: 179000 },
+          { duration: '1 Hari', normal: 249000, promo: 239000 },
+          { duration: '5 Hari 4 Malam', normal: 1195000, promo: 989000 },
+          { duration: 'Mingguan', normal: 1805000, promo: 1639000 }
+        ],
+        note: 'Paket 5 Hari 4 Malam berlaku untuk Senin–Jumat.',
+        driveLink: 'https://drive.google.com/drive/folders/1fFX-Tn_g4icFFADGljTTowWJdGn7qKYc?usp=drive_link',
+        driveEmbed: 'https://drive.google.com/embeddedfolderview?id=1fFX-Tn_g4icFFADGljTTowWJdGn7qKYc#grid',
+        image: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        code: 'UNIT 02 / CANDILAND',
+        id: 'Bhana',
+        name: 'Bhana',
+        apartment: 'Candiland Apartment',
+        badge: 'Paling Ekonomis',
+        badgeClass: 'bg-brand-yellow text-slate-900',
+        description: 'Bhana merupakan pilihan tepat untuk kamu yang mencari tempat menginap praktis, nyaman, ekonomis, dan dengan harga paling terjangkau. Pilihan terbaik untuk kebutuhan transit maupun istirahat singkat tanpa harus mengeluarkan banyak biaya.',
+        facilities: [
+          'Balkon', 'Pemanas air', 'Kulkas', 'Dapur & alat makan',
+          'TV', 'AC', 'Gym', 'Akses bebas 24 jam'
+        ],
+        pricing: [
+          { duration: '3 Jam', normal: 98000, promo: 79000 },
+          { duration: '6 Jam', normal: 132000, promo: 109000 },
+          { duration: '12 Jam', normal: 198000, promo: 149000 },
+          { duration: '1 Hari', normal: 249000, promo: 209000 },
+          { duration: '5 Hari 4 Malam', normal: 939000, promo: 819000 },
+          { duration: 'Mingguan', normal: 1579000, promo: 1429000 }
+        ],
+        note: 'Paket 5 Hari 4 Malam berlaku untuk Senin–Jumat.',
+        driveLink: 'https://drive.google.com/drive/folders/1Nr3puf1UMdiT5gK0ohGxY3SfpnPSHyAd?usp=drive_link',
+        driveEmbed: 'https://drive.google.com/embeddedfolderview?id=1Nr3puf1UMdiT5gK0ohGxY3SfpnPSHyAd#grid',
+        image: 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        code: 'UNIT 03 / CANDILAND',
+        id: 'Shana',
+        name: 'Shana',
+        apartment: 'Candiland Apartment',
+        badge: 'Best Value',
+        badgeClass: 'bg-brand-mint text-slate-900',
+        description: 'Shana menawarkan kombinasi harga terjangkau dan fasilitas yang lengkap untuk menunjang kebutuhan menginapmu. Suasana menginap yang nyaman dan menyenangkan untuk menemani aktivitasmu di Semarang. Pilihan ideal untuk beristirahat sejenak maupun menikmati waktu lebih lama.',
+        facilities: [
+          'Balkon', 'Water Heater', 'Kulkas', 'Dapur & alat makan',
+          'Smart TV', 'Wi-Fi', 'AC', 'Gym', 'Akses bebas 24 jam'
+        ],
+        pricing: [
+          { duration: '3 Jam', normal: 98000, promo: 89000 },
+          { duration: '6 Jam', normal: 132000, promo: 119000 },
+          { duration: '12 Jam', normal: 198000, promo: 169000 },
+          { duration: '1 Hari', normal: 249000, promo: 229000 },
+          { duration: '5 Hari 4 Malam', normal: 1195000, promo: 929000 },
+          { duration: 'Mingguan', normal: 1803000, promo: 1569000 }
+        ],
+        note: 'Paket 5 Hari 4 Malam berlaku untuk Senin–Jumat.',
+        driveLink: 'https://drive.google.com/drive/folders/1g5E253KuygC_ZBD8WiTWnmwsFSKQeINH?usp=drive_link',
+        driveEmbed: 'https://drive.google.com/embeddedfolderview?id=1g5E253KuygC_ZBD8WiTWnmwsFSKQeINH#grid',
+        image: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        code: 'UNIT 04 / SENTRALAND',
+        id: 'Rhana',
+        name: 'Rhana',
+        apartment: 'Sentraland Apartment',
+        badge: 'Unit Premium • 5 Menit Simpang Lima',
+        badgeClass: 'bg-brand-coral text-white',
+        description: 'Rhana hadir dengan ruang yang luas untuk pengalaman bersantai yang lebih maksimal. Rasakan kenyamanan optimal di unit paling premium dari Transityuk. Berlokasi strategis di pusat Kota Semarang, hanya sekitar 5 menit dari Simpang Lima, Rhana cocok untuk kamu yang mengutamakan kenyamanan sekaligus kemudahan akses ke berbagai destinasi kota.',
+        facilities: [
+          'AC', 'Smart TV', 'Pusat kebugaran', 'Balkon', 'Wi-Fi',
+          'Kulkas', 'Water Heater', 'Dapur & alat makan', 'Akses bebas 24 jam'
+        ],
+        pricing: [
+          { duration: '3 Jam', normal: 139000, promo: 119000 },
+          { duration: '6 Jam', normal: 179000, promo: 159000 },
+          { duration: '12 Jam', normal: 229000, promo: 209000 },
+          { duration: '1 Hari', normal: 309000, promo: 289000 },
+          { duration: '5 Hari 4 Malam', normal: 1199000, promo: 1149000 },
+          { duration: 'Mingguan', normal: 2199000, promo: 2019000 }
+        ],
+        note: 'Paket 5 Hari 4 Malam berlaku untuk Senin–Jumat.',
+        driveLink: 'https://drive.google.com/drive/folders/1w2WUaVgrRwNgUKVxYeNOb74Pm2hF2wuZ?usp=drive_link',
+        driveEmbed: 'https://drive.google.com/embeddedfolderview?id=1w2WUaVgrRwNgUKVxYeNOb74Pm2hF2wuZ#grid',
+        image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1000&q=80'
+      }
+    ];
+
+    let currentFilter = 'all';
+    let toastTimer = null;
+
+    function formatRp(num) {
+      return 'Rp' + num.toLocaleString('id-ID');
+    }
+
+    // 2. TOAST NOTIFICATION
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const text = document.getElementById('toastMessage');
+      text.textContent = message;
+      container.classList.remove('opacity-0', 'translate-y-4');
+      container.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        container.classList.add('opacity-0', 'translate-y-4');
+        container.classList.remove('opacity-100', 'translate-y-0');
+      }, 4500);
+    }
+
+    // 3. RENDER CATALOG CARDS
+    function renderCatalog() {
+      const container = document.getElementById('unitCatalogContainer');
+      const list = currentFilter === 'all'
+        ? UNITS
+        : UNITS.filter(u => u.apartment === currentFilter);
+
+      container.innerHTML = list.map(unit => `
+        <article class="m3-surface rounded-[28px] p-5 sm:p-7 m3-card-hover grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <!-- Left Column: Photo, Badge, Description, Detail & Drive Buttons -->
+          <div class="lg:col-span-5 flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-extrabold uppercase tracking-widest text-brand-cyan">${unit.code}</span>
+                <span class="${unit.badgeClass} text-[11px] font-extrabold px-3 py-1 rounded-full shadow-sm">${unit.badge}</span>
+              </div>
+
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl mb-4">${unit.name}</h3>
+
+              <!-- Rounded Image with Clickable Drive Gallery Pill -->
+              <div class="relative rounded-[22px] overflow-hidden h-56 sm:h-64 bg-slate-200 mb-4 group">
+                <img src="${unit.image}"
+                  onerror="this.src='https://placehold.co/800x550/00B4D8/FFFFFF?text=Unit+${encodeURIComponent(unit.name)}'"
+                  alt="Unit ${unit.name} - ${unit.apartment}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <button type="button" onclick="openUnitModal('${unit.id}')"
+                  class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-slate-900/80 hover:bg-brand-cyan text-white backdrop-blur-md text-xs font-bold px-3.5 py-2 rounded-full transition-colors shadow-lg">
+                  <span class="material-symbols-rounded text-base">photo_library</span>
+                  <span>Lihat Galeri Foto Drive</span>
+                </button>
+              </div>
+
+              <p class="text-sm m3-text-muted leading-relaxed mb-5">${unit.description}</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="openUnitModal('${unit.id}')"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 m3-tonal-cyan text-brand-cyanDark dark:text-brand-cyan hover:bg-brand-cyan hover:text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-colors">
+                <span class="material-symbols-rounded text-lg">visibility</span>
+                <span>Lihat Detail Unit</span>
+              </button>
+              <a href="${unit.driveLink}" target="_blank" rel="noopener"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 m3-surface hover:border-brand-cyan font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full transition-colors">
+                <span>Galeri Google Drive ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Facilities Chips + Full 6-Row Price Table + Action Buttons -->
+          <div class="lg:col-span-7 flex flex-col justify-between h-full space-y-5">
+            <!-- Facilities -->
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider m3-text-muted block mb-2.5">Fasilitas ${unit.name}</span>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                ${unit.facilities.map(f => `
+                  <div class="m3-surface-var rounded-2xl px-3 py-2 text-xs font-semibold flex items-center gap-2 border border-slate-200/70 dark:border-slate-700/70">
+                    <span class="material-symbols-rounded text-brand-cyan text-base shrink-0">check_circle</span>
+                    <span class="truncate">${f}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Full 6-Row Pricing Table -->
+            <div class="m3-tonal-cyan/70 rounded-[22px] p-4 sm:p-5 border border-brand-cyan/20">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-brand-cyan/20 text-[11px] uppercase tracking-wider m3-text-muted">
+                      <th class="pb-2.5 font-extrabold">Durasi</th>
+                      <th class="pb-2.5 font-extrabold text-right">Harga Normal</th>
+                      <th class="pb-2.5 font-extrabold text-right text-brand-coral">Harga Promo</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-brand-cyan/10 text-xs sm:text-sm">
+                    ${unit.pricing.map(row => `
+                      <tr class="hover:bg-white/40 dark:hover:bg-slate-800/40 transition-colors">
+                        <td class="py-2.5 font-bold">${row.duration}</td>
+                        <td class="py-2.5 text-right line-through m3-text-muted font-medium">${formatRp(row.normal)}</td>
+                        <td class="py-2.5 text-right font-extrabold text-brand-cyanDark dark:text-brand-cyan">${formatRp(row.promo)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+              <p class="mt-3 text-[11px] font-bold text-amber-700 dark:text-brand-yellow flex items-center gap-1.5">
+                <span class="material-symbols-rounded text-sm">info</span>
+                <span>${unit.note}</span>
+              </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button type="button" onclick="selectUnitAndReserve('${unit.id}', 'reservasi')"
+                class="flex-1 bg-brand-cyan hover:bg-brand-cyanDark text-white font-extrabold text-sm py-3.5 px-6 rounded-full shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95">
+                <span class="material-symbols-rounded text-lg">book_online</span>
+                <span>Reservasi Unit Ini</span>
+              </button>
+              <button type="button" onclick="selectUnitAndReserve('${unit.id}', 'cek')"
+                class="flex-1 m3-surface hover:border-brand-cyan font-extrabold text-sm py-3.5 px-6 rounded-full transition-all flex items-center justify-center gap-2 active:scale-95">
+                <span class="material-symbols-rounded text-lg text-brand-cyan">event_available</span>
+                <span>Cek Ketersediaan</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 4. FILTER LOGIC
+    function setLocationFilter(filterVal) {
+      currentFilter = filterVal;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        const active = btn.dataset.filter === filterVal;
+        const check = btn.querySelector('.chip-check');
+        if (active) {
+          btn.classList.add('bg-brand-cyan', 'text-white', 'border-brand-cyan', 'shadow-sm');
+          btn.classList.remove('m3-surface');
+          check.classList.remove('hidden');
+        } else {
+          btn.classList.remove('bg-brand-cyan', 'text-white', 'border-brand-cyan', 'shadow-sm');
+          btn.classList.add('m3-surface');
+          check.classList.add('hidden');
+        }
+      });
+      renderCatalog();
+    }
+
+    function filterAndScrollToCatalog(apartmentName) {
+      setLocationFilter(apartmentName);
+      document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 5. UNIT DETAIL MODAL WITH EMBEDDED GOOGLE DRIVE GALLERY
+    function openUnitModal(unitId) {
+      const unit = UNITS.find(u => u.id === unitId);
+      if (!unit) return;
+
+      document.getElementById('unitModalBody').innerHTML = `
+        <div class="pr-10 mb-4">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-brand-cyan">${unit.code}</span>
+            <span class="${unit.badgeClass} text-xs font-extrabold px-3 py-1 rounded-full">${unit.badge}</span>
+          </div>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl">${unit.name} — ${unit.apartment}</h3>
+        </div>
+
+        <p class="text-sm m3-text-muted leading-relaxed mb-5">${unit.description}</p>
+
+        <!-- Embedded Google Drive Photo Gallery -->
+        <div class="mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <h4 class="font-bold text-sm flex items-center gap-1.5">
+              <span class="material-symbols-rounded text-brand-cyan">photo_library</span>
+              <span>Galeri Foto Asli (Google Drive)</span>
+            </h4>
+            <a href="${unit.driveLink}" target="_blank" rel="noopener"
+              class="text-xs font-extrabold text-brand-cyan hover:underline inline-flex items-center gap-1">
+              <span>Buka Folder Foto di Google Drive ↗</span>
+            </a>
+          </div>
+          <div class="rounded-[20px] overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 h-72 sm:h-80">
+            <iframe
+              src="${unit.driveEmbed}"
+              title="Galeri Foto Google Drive Unit ${unit.name}"
+              class="w-full h-full border-0"
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Facilities & Price Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <div class="m3-surface-var rounded-[20px] p-4 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-bold text-sm mb-3">Fasilitas Lengkap (${unit.facilities.length})</h4>
+            <div class="grid grid-cols-2 gap-2">
+              ${unit.facilities.map(f => `
+                <div class="text-xs font-semibold flex items-center gap-1.5">
+                  <span class="material-symbols-rounded text-brand-cyan text-base">check_circle</span>
+                  <span>${f}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="m3-tonal-cyan rounded-[20px] p-4 border border-brand-cyan/20">
+            <h4 class="font-bold text-sm mb-2.5">Daftar Harga Normal &amp; Promo</h4>
+            <div class="space-y-1.5 text-xs">
+              ${unit.pricing.map(row => `
+                <div class="flex items-center justify-between py-1 border-b border-brand-cyan/10 last:border-0">
+                  <span class="font-bold">${row.duration}</span>
+                  <div class="flex items-center gap-2">
+                    <span class="line-through m3-text-muted">${formatRp(row.normal)}</span>
+                    <span class="font-extrabold text-brand-cyanDark dark:text-brand-cyan">${formatRp(row.promo)}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <p class="mt-2.5 text-[11px] font-bold text-amber-700 dark:text-brand-yellow">${unit.note}</p>
+          </div>
+        </div>
+
+        <!-- Modal CTA Row -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button type="button" onclick="closeUnitModal(); selectUnitAndReserve('${unit.id}', 'reservasi')"
+            class="flex-1 bg-brand-cyan hover:bg-brand-cyanDark text-white font-extrabold text-sm py-3.5 px-6 rounded-full shadow-md">
+            Reservasi Unit Ini
+          </button>
+          <button type="button" onclick="closeUnitModal(); selectUnitAndReserve('${unit.id}', 'cek')"
+            class="flex-1 m3-surface hover:border-brand-cyan font-extrabold text-sm py-3.5 px-6 rounded-full">
+            Cek Ketersediaan
+          </button>
+        </div>
+      `;
+
+      document.getElementById('unitModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeUnitModal() {
+      document.getElementById('unitModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // 6. RESERVATION FORM & DYNAMIC DROPDOWNS + LIVE PRICE ESTIMATOR
+    const qsApartemen = document.getElementById('qsApartemen');
+    const qsUnit = document.getElementById('qsUnit');
+    const qsDurasi = document.getElementById('qsDurasi');
+
+    const resApartemen = document.getElementById('resApartemen');
+    const resUnit = document.getElementById('resUnit');
+    const resDurasi = document.getElementById('resDurasi');
+
+    function populateUnitSelect(selectEl, apartmentName, preferredUnit = null) {
+      const filtered = UNITS.filter(u => u.apartment === apartmentName);
+      selectEl.innerHTML = filtered.map(u => `<option value="${u.id}">${u.name}</option>`).join('');
+      if (preferredUnit && filtered.some(u => u.id === preferredUnit)) {
+        selectEl.value = preferredUnit;
+      }
+    }
+
+    function updateLiveEstimator() {
+      const unit = UNITS.find(u => u.id === resUnit.value) || UNITS[0];
+      const durasi = resDurasi.value;
+      const priceRow = unit.pricing.find(p => p.duration === durasi) || unit.pricing[0];
+      const savings = priceRow.normal - priceRow.promo;
+
+      document.getElementById('estUnitTitle').textContent = unit.name;
+      document.getElementById('estUnitMeta').textContent = `${unit.apartment} • Durasi ${priceRow.duration}`;
+      document.getElementById('estNormalPrice').textContent = formatRp(priceRow.normal);
+      document.getElementById('estPromoPrice').textContent = formatRp(priceRow.promo);
+      document.getElementById('estSavingsBadge').textContent = `Hemat ${formatRp(savings)}`;
+
+      const weekdayNote = document.getElementById('estWeekdayNote');
+      if (durasi === '5 Hari 4 Malam') {
+        weekdayNote.classList.remove('hidden');
+      } else {
+        weekdayNote.classList.add('hidden');
+      }
+    }
+
+    function triggerFormHighlightAndFocus(toastMsg) {
+      const card = document.getElementById('reservationFormCard');
+      document.getElementById('reservasi').scrollIntoView({ behavior: 'smooth' });
+      card.classList.remove('form-highlight-pulse');
+      void card.offsetWidth; // trigger reflow
+      card.classList.add('form-highlight-pulse');
+      showToast(toastMsg);
+      setTimeout(() => document.getElementById('resNama').focus({ preventScroll: true }), 550);
+    }
+
+    function scrollToReservationWithToast() {
+      triggerFormHighlightAndFocus('Untuk cek ketersediaan unit, silakan lengkapi formulir lalu kirim ke WhatsApp Admin Transityuk!');
+    }
+
+    function selectUnitAndReserve(unitId, mode) {
+      const unit = UNITS.find(u => u.id === unitId);
+      if (!unit) return;
+      resApartemen.value = unit.apartment;
+      populateUnitSelect(resUnit, unit.apartment, unit.id);
+      updateLiveEstimator();
+      triggerFormHighlightAndFocus(`Untuk cek ketersediaan unit ${unit.name}, silakan lengkapi formulir lalu kirim ke WhatsApp Admin Transityuk!`);
+    }
+
+    qsApartemen.addEventListener('change', () => populateUnitSelect(qsUnit, qsApartemen.value));
+    resApartemen.addEventListener('change', () => {
+      populateUnitSelect(resUnit, resApartemen.value);
+      updateLiveEstimator();
+    });
+    resUnit.addEventListener('change', updateLiveEstimator);
+    resDurasi.addEventListener('change', updateLiveEstimator);
+
+    // Quick-Search Form Submit -> Pre-fill Reservation Form
+    document.getElementById('quickSearchForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      resApartemen.value = qsApartemen.value;
+      populateUnitSelect(resUnit, qsApartemen.value, qsUnit.value);
+      resDurasi.value = qsDurasi.value;
+      updateLiveEstimator();
+      triggerFormHighlightAndFocus(`Unit ${qsUnit.value} (${qsDurasi.value}) sudah dipilih! Lengkapi nama & tanggal untuk kirim ke WhatsApp Admin.`);
+    });
+
+    // Reservation Form Submit -> WhatsApp 0857 2963 7865 + Preview Banner
+    document.getElementById('reservationForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nama = document.getElementById('resNama').value.trim();
+      const apartemen = resApartemen.value;
+      const unitId = resUnit.value;
+      const tanggal = document.getElementById('resTanggal').value;
+      const jam = document.getElementById('resJam').value;
+      const durasi = resDurasi.value;
+      const tamu = document.getElementById('resTamu').value.trim();
+      const catatan = document.getElementById('resCatatan').value.trim() || '-';
+      const errBox = document.getElementById('resError');
+
+      if (!nama || !tanggal || !jam || !durasi || !tamu) {
+        errBox.classList.remove('hidden');
+        return;
+      }
+      errBox.classList.add('hidden');
+
+      const unit = UNITS.find(u => u.id === unitId) || UNITS[0];
+      const priceRow = unit.pricing.find(p => p.duration === durasi) || unit.pricing[0];
+
+      const rawMessage =
+        `Halo Admin Transityuk, saya ingin cek ketersediaan & reservasi unit:\n\n` +
+        `• Nama Lengkap: ${nama}\n` +
+        `• Apartemen: ${apartemen}\n` +
+        `• Unit: ${unit.name}\n` +
+        `• Tanggal Check-in: ${tanggal}\n` +
+        `• Jam Check-in: ${jam} WIB\n` +
+        `• Durasi Sewa: ${durasi}\n` +
+        `• Estimasi Harga Promo: ${formatRp(priceRow.promo)} (Normal: ${formatRp(priceRow.normal)})\n` +
+        `• Jumlah Tamu: ${tamu} orang\n` +
+        `• Catatan Tambahan: ${catatan}\n\n` +
+        `Mohon info ketersediaannya ya min. Terima kasih!`;
+
+      const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(rawMessage)}`;
+
+      // Show confirmation preview banner (fallback if popup is blocked)
+      document.getElementById('waPreviewText').textContent = rawMessage;
+      document.getElementById('waDirectBtn').href = waUrl;
+      document.getElementById('waConfirmBanner').classList.remove('hidden');
+
+      // Open WhatsApp in new tab
+      window.open(waUrl, '_blank', 'noopener');
+    });
+
+    // Copy WhatsApp Text Button (iframe-safe fallback)
+    document.getElementById('copyWaTextBtn').addEventListener('click', function () {
+      const text = document.getElementById('waPreviewText').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Teks reservasi berhasil disalin! Silakan tempel di WhatsApp 0857 2963 7865.');
+      } catch (err) {
+        showToast('Gagal menyalin otomatis. Silakan klik tombol "Buka WhatsApp Sekarang".');
+      }
+      document.body.removeChild(textarea);
+    });
+
+    // 7. FAQ ACCORDION
+    document.querySelectorAll('.faq-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.getAttribute('data-open') === 'true';
+        document.querySelectorAll('.faq-item').forEach(el => el.setAttribute('data-open', 'false'));
+        item.setAttribute('data-open', isOpen ? 'false' : 'true');
+      });
+    });
+
+    // 8. LIGHT / DARK MODE TOGGLE WITH LOCALSTORAGE
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function syncThemeIcon() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        html.removeAttribute('data-theme');
+        try { localStorage.setItem('transityuk_theme', 'light'); } catch (e) {}
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('transityuk_theme', 'dark'); } catch (e) {}
+      }
+      syncThemeIcon();
+    });
+
+    // 9. MOBILE MENU & MODAL BACKDROP
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    document.getElementById('unitModal').addEventListener('click', (e) => {
+      if (e.target.id === 'unitModal') closeUnitModal();
+    });
+
+    // 10. INITIALIZE ON LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      syncThemeIcon();
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('resTanggal').value = today;
+
+      populateUnitSelect(qsUnit, qsApartemen.value);
+      populateUnitSelect(resUnit, resApartemen.value);
+      renderCatalog();
+      updateLiveEstimator();
+    });
+  </script>
+</body>
+</html>
